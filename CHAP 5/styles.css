@@ -1,0 +1,238 @@
+/*
+Refonte mobile-first en Flexbox
+- Utilise des unités relatives (rem, %, clamp())
+- Header et navigation en flex
+- Formulaire aligné en ligne sur desktop
+*/
+
+/* ============ Base mobile-first ============ */
+html {
+  /* Base accessible : 100% ≈ 16px, zoom respecté */
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: #fafafa;
+}
+
+/* Conteneur fluide : 92% de la largeur jusqu'à 60rem (~960px) */
+.container {
+  width: 92%;
+  max-width: 60rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header sticky */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  z-index: 10;
+}
+
+/* Header interne : Flexbox */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap; /* évite l'écrasement en mobile */
+  padding: 0.75rem 0; /* padding en rem */
+}
+
+/* Typo (unités relatives) */
+.title { font-size: clamp(1.25rem, 5vw, 1.75rem); margin: 0; }
+.subtitle { margin: 0.25rem 0 0; color: #555; font-size: 0.95rem; }
+
+/* =================== Navigation avec Flexbox =================== */
+/*
+
+.main-nav ul {
+  width: 150px;
+  height: 550px;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-direction: row; 
+  background-color: #16a34a; /* vertical en mobile 
+  
+}
+*/
+
+.main-nav {
+  width: 1000px;
+  background-color: red;
+  height: 400px;
+  
+}
+.main-nav ul {
+background-color: chartreuse;
+display:  flex;
+padding-left: -40px;
+}
+
+.main-nav li { 
+margin: 0; 
+border: 6px solid #0000;
+background-color: #736744;
+width: fit-content;
+} /* reset */
+
+.main-nav a {
+  display: block;
+  width: 300px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: #0366d6;
+  border: 1px solid transparent;
+  background-color: #ffd54f;
+  
+}
+.main-nav a:hover { border-color: #0366d6; background: #f2f8ff; }
+
+/* Sections en cartes (box-model) */
+.card {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.5rem;          /* rem */
+  padding: 1rem;                  /* padding */
+  margin: 1rem 0;                 /* margin */
+}
+
+h2 { margin-top: 0.25rem; font-size: 1.25rem; }
+h3 { margin-top: 1rem; font-size: 1.1rem; }
+p  { max-width: 70ch; }
+
+/* Liens */
+a { color: #0366d6; }
+a:hover { text-decoration: underline; }
+.ext-link::after { content: " ↗"; opacity: .85; font-size: .9em; }
+
+/* Démo box-model */
+.box-demo {
+  background: #eef6ff;
+  border: 1px dashed #86b7fe;
+  padding: 0.75rem;
+  margin: 0.75rem 0 1rem;
+  border-radius: 0.375rem;
+}
+.inline-note { color: #0366d6; font-weight: 600; }
+
+/* Position relative / absolute */
+.relative-wrapper {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  background: #f9fff2;
+}
+.badge {
+  position: absolute;
+  top: -0.6rem;
+  right: 0.6rem;
+  background: #ffd54f;
+  color: #222;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #e0a800;
+  border-radius: 999px;
+}
+
+/* Médias (images) */
+.media img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.375rem;
+  border: 1px solid #eee;
+}
+
+/* Listes */
+.list { padding-left: 1.25rem; }
+.list-bulleted li { margin: 0.25rem 0; }
+.list-numbered > li { margin: 0.25rem 0; }
+
+/* Formulaire */
+.form { margin-top: 0.5rem; }
+.form-row { margin-bottom: 0.75rem; }
+label { color: #555; display: inline-block; margin-bottom: 0.25rem; }
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid #ccc;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+}
+input:focus {
+  border-color: #0366d6;
+  outline: none;
+  box-shadow: 0 0 0 0.125rem rgba(3, 102, 214, .2);
+}
+.btn {
+  display: inline-block;
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #fff;
+  border: 1px solid #16a34a;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(.95); }
+
+/* Footer */
+.site-footer {
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  color: #666;
+  padding: 1.5rem 0;
+  margin-top: 1.5rem;
+}
+
+/* ============ Media queries (mobile-first) ============ */
+
+/* Tablette (≥ 600px) */
+@media (min-width: 600px) {
+  /* Nav horizontale avec flex */
+  .main-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  h2 { font-size: 1.35rem; }
+  .card { padding: 1.25rem; }
+}
+
+/* Desktop (≥ 1024px) */
+@media (min-width: 1024px) {
+  body { font-size: 1.0625rem; }     /* ~17px si base 16px */
+  .container { width: 88%; max-width: 70rem; }
+  h2 { font-size: 1.5rem; }
+
+  /* Formulaire en lignes : label à gauche, input à droite */
+  .form-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .form-row label {
+    width: 7rem;
+    margin-bottom: 0;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .form-row input[type="text"],
+  .form-row input[type="email"] {
+    flex: 1 1 auto;
+  }
+}

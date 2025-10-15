@@ -1,0 +1,146 @@
+/*
+une feuille de style complète qui illustre :
+sélecteurs (balise, classe, id)
+box-model (content/padding/border/margin)
+couleurs, textes, background
+positionnement (relative/absolute/sticky)
+*/
+
+
+/* --- Base simple --- */
+html, body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: #222;
+  background: #fafafa;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+/* --- Header sticky (position: sticky) --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+.brand h1 { margin: 0; font-size: 1.5rem; }
+.subtitle { margin: 4px 0 0; color: #666; font-size: .95rem; }
+
+/* --- Nav simple --- */
+.main-nav ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 8px; }
+.main-nav a {
+  display: inline-block;                /* inline-block pour box-model visible */
+  padding: 6px 10px;                    /* padding (box-model) */
+  border: 1px solid transparent;        /* border (box-model) */
+  border-radius: 16px;
+  text-decoration: none;
+  color: #0366d6;
+}
+.main-nav a:hover { border-color: #0366d6; }
+.nav-toggle { display: none; }          /* on garde simple, pas de menu mobile ici */
+
+/* --- Sections sous forme de “cartes” --- */
+.card {
+  background: #fff;
+  border: 1px solid #e5e5e5;            /* border */
+  border-radius: 8px;
+  padding: 16px;                         /* padding */
+  margin: 16px 0;                        /* margin */
+}
+
+/* --- Liens & texte --- */
+a { color: #0366d6; }
+a:hover { text-decoration: underline; }
+h2 { margin-top: 8px; }
+h3 { margin-top: 16px; }
+p { max-width: 70ch; }
+
+/* --- Démo box-model --- */
+.box-demo {
+  background: #eef6ff;                   /* background */
+  border: 1px dashed #86b7fe;            /* border */
+  padding: 8px;                           /* padding */
+  margin: 12px 0;                         /* margin */
+  border-radius: 6px;
+}
+.inline-note { color: #0366d6; font-weight: 600; }
+
+/* --- Position relative / absolute --- */
+.relative-wrapper {
+  position: relative;                    /* relative */
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 12px;
+  background: #f9fff2;
+}
+.badge {
+  position: absolute;                    /* absolute */
+  top: -10px;
+  right: 10px;
+  background: #ffd54f;
+  color: #222;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid #e0a800;
+  border-radius: 999px;
+}
+
+/* --- Médias --- */
+.media img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid #eee;
+}
+
+/* --- Listes --- */
+.list { padding-left: 1.25rem; }
+.list-bulleted li { margin: .25rem 0; }
+.list-numbered > li { margin: .25rem 0; }
+
+/* --- Formulaire --- */
+.form { display: grid; gap: 8px; margin-top: 8px; }
+.form-row { display: grid; gap: 4px; }
+label { color: #555; }
+input[type="text"], input[type="email"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+input:focus {
+  border-color: #0366d6;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(3, 102, 214, .2);
+}
+.btn {
+  display: inline-block;                 /* inline-block = garde le flux du texte */
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #22c55e;
+  color: #fff;
+  border: 1px solid #16a34a;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(.95); }
+
+/* --- Footer --- */
+.site-footer {
+  background: #fff;
+  border-top: 1px solid #e5e5e5;
+  color: #666;
+  padding: 24px 0;
+  margin-top: 24px;
+}
+
+/* --- Sélecteurs démos --- */
+/* par balise */
+ul { margin-top: 8px; }
+/* par classe */
+.card .list-bulleted { list-style: "•  "; }
+/* par id */
+#section1 .inline-note { text-decoration: underline dotted; }

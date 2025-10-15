@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chap 4</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1 class="title">Hello HETIC 🌐</h1>
+        <p class="subtitle">Ma page HTML et CSS simple</p>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <ul id="menu">
+          <li><a href="#section1">Section 1</a></li>
+          <li><a href="#section2">Section 2</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="section1" class="card" aria-labelledby="t-section1">
+      <h2 id="t-section1">Section 1 : Balises Bloc et Inline</h2>
+
+      <div class="box-demo">
+        Ceci est une <span class="inline-note">balise inline (span)</span>
+        à l'intérieur d'une <strong>balise bloc (div)</strong>.
+      </div>
+
+      <p>
+        Voici un
+        <a class="ext-link" rel="noopener" target="_blank"
+           href="https://www.hetic.net/?gge_source=google&gge_medium=cpc&gge_term=hetic&gge_campaign=Search-MarquePure&gad_source=1&gad_campaignid=81530319&gbraid=0AAAAAD8alhGOBJCLMrWafR5YBDATLrcEW&gclid=Cj0KCQjwgKjHBhChARIsAPJR3xeQccoRurJgw9p5PpesGHUOMhr3CSYPjM1srYq7MPiuwpqRtTfSCisaAi-kEALw_wcB">
+          lien externe
+        </a>
+        (balise inline).
+      </p>
+
+      <div class="relative-wrapper">
+        <p>Exemple de conteneur <em>relative</em> avec un badge en <em>absolute</em>.</p>
+        <span class="badge">demo absolute</span>
+      </div>
+    </section>
+
+    <section id="section2" class="card" aria-labelledby="t-section2">
+      <h2 id="t-section2">Section 2 : Images, Listes et Formulaires</h2>
+
+      <h3>Images</h3>
+      <figure class="media">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipM8KfojZr1U74q4jAmfMA-KOVi8FPTlR8N4Wgmp=s680-w680-h510"
+             alt="Image exemple" />
+        <figcaption>Image responsive (100% largeur du conteneur).</figcaption>
+      </figure>
+
+      <h3>Liste non ordonnée</h3>
+      <ul class="list list-bulleted">
+        <li>Élément 1</li>
+        <li>Élément 2</li>
+        <li>Élément 3</li>
+      </ul>
+
+      <h3>Liste ordonnée</h3>
+      <ol class="list list-numbered">
+        <li>Premier</li>
+        <li>Deuxième</li>
+        <li>Troisième</li>
+      </ol>
+
+      <h3>Formulaire</h3>
+      <form class="form">
+        <div class="form-row">
+          <label for="nom">Nom :</label>
+          <input type="text" id="nom" name="nom" placeholder="Votre nom" />
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email :</label>
+          <input type="email" id="email" name="email" placeholder="nom@exemple.com" />
+        </div>
+
+        <button type="submit" class="btn">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2024 Ma page HTML simple</p>
+    </div>
+  </footer>
+</body>
+</html>
